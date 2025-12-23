@@ -6,12 +6,12 @@ import { ProjectCard } from "@/components/ProjectCard";
 
 export default function Home() {
   const services = [
-    { icon: Code, title: "Web Development", desc: "Custom websites and applications built with modern frameworks." },
-    { icon: Database, title: "CRM & ERP", desc: "Integrated systems to streamline your business operations." },
-    { icon: Palette, title: "Brand Design", desc: "Memorable logos and visual identities that stand out." },
-    { icon: Video, title: "Video Editing", desc: "Compelling video content that tells your brand's story." },
-    { icon: Share2, title: "Digital Marketing", desc: "SEO and social media strategies to grow your audience." },
-    { icon: Cloud, title: "Cloud Solutions", desc: "Secure migration and hosting for scalable infrastructure." },
+    { icon: Code, title: "Web Development", desc: "Custom websites and applications built with modern frameworks.", size: "large" },
+    { icon: Database, title: "CRM & ERP", desc: "Integrated systems to streamline your business operations.", size: "small" },
+    { icon: Palette, title: "Brand Design", desc: "Memorable logos and visual identities that stand out.", size: "small" },
+    { icon: Video, title: "Video Editing", desc: "Compelling video content that tells your brand's story.", size: "small" },
+    { icon: Share2, title: "Digital Marketing", desc: "SEO and social media strategies to grow your audience.", size: "small" },
+    { icon: Cloud, title: "Cloud Solutions", desc: "Secure migration and hosting for scalable infrastructure.", size: "large" },
   ];
 
   return (
@@ -101,9 +101,20 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 auto-rows-max">
             {services.map((s, i) => (
-              <ServiceCard key={i} title={s.title} description={s.desc} icon={s.icon} delay={i * 0.1} />
+              <div 
+                key={i} 
+                className={s.size === "large" ? "sm:col-span-2 lg:row-span-1" : ""}
+              >
+                <ServiceCard 
+                  title={s.title} 
+                  description={s.desc} 
+                  icon={s.icon} 
+                  delay={i * 0.1}
+                  isLarge={s.size === "large"}
+                />
+              </div>
             ))}
           </div>
         </div>
