@@ -2,8 +2,17 @@ import { PageHeader } from "@/components/PageHeader";
 import { motion } from "framer-motion";
 import { Palette, Sparkles, Target, Layers, Zap, Eye } from "lucide-react";
 import { Link } from "wouter";
+import { ProcessSteps } from "@/components/ProcessSteps";
 
 export default function LogoDesign() {
+  const processSteps = [
+    { number: 1, title: "Brand Discovery", description: "We learn about your business, vision, and target audience. Understanding your story helps us create meaningful designs." },
+    { number: 2, title: "Concept Development", description: "Our designers create multiple unique logo concepts. Each concept explores different visual directions and styles." },
+    { number: 3, title: "Refinement & Feedback", description: "We present concepts and gather your feedback. We refine the most promising direction based on your input." },
+    { number: 4, title: "Final Design", description: "Polishing the chosen concept into a perfect logo. We ensure it works at any size and in any context." },
+    { number: 5, title: "Brand Guidelines", description: "Creating comprehensive guidelines for logo usage. Documentation ensures consistent application across all platforms." },
+    { number: 6, title: "Delivery & Support", description: "Providing all file formats needed. We're available for future revisions or additional branding work." },
+  ];
   const features = [
     { icon: Palette, title: "Creative Design", desc: "Original, memorable designs that capture your brand identity." },
     { icon: Sparkles, title: "Multiple Concepts", desc: "Several design directions to explore and choose from." },
@@ -32,28 +41,20 @@ export default function LogoDesign() {
               <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
                 Your logo is the face of your brand. We create distinctive, professional logos that make an impact and stand out in your industry.
               </p>
-              <h2 className="text-3xl font-display font-bold text-foreground mb-6">Our Process</h2>
-              <ul className="space-y-4 text-lg text-muted-foreground">
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Discovery and brand research</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Concept sketching and ideation</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Digital design and refinement</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Brand guidelines and delivery</span>
-                </li>
-              </ul>
             </motion.div>
           </div>
+        </div>
+      </section>
 
+      <ProcessSteps 
+        title="Our Logo Design Process" 
+        steps={processSteps}
+        image="https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=2070&auto=format&fit=crop"
+        imageAlt="Logo design process"
+      />
+
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature, i) => (
               <motion.div

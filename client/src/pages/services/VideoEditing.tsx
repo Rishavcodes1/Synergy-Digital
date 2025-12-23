@@ -2,8 +2,17 @@ import { PageHeader } from "@/components/PageHeader";
 import { motion } from "framer-motion";
 import { Film, Music, Zap, Sparkles, Target, Edit } from "lucide-react";
 import { Link } from "wouter";
+import { ProcessSteps } from "@/components/ProcessSteps";
 
 export default function VideoEditing() {
+  const processSteps = [
+    { number: 1, title: "Content Review", description: "Reviewing your raw footage and project requirements. Understanding the story you want to tell and target audience." },
+    { number: 2, title: "Editing & Assembly", description: "Organizing and cutting footage into a coherent narrative. Creating smooth transitions and pacing." },
+    { number: 3, title: "Effects & Graphics", description: "Adding motion graphics, animations, and visual effects. Enhancing the video with text overlays and titles." },
+    { number: 4, title: "Color & Sound", description: "Professional color grading for a cinematic look. Audio mixing and adding background music and sound effects." },
+    { number: 5, title: "Review & Revisions", description: "Presenting the edit for your feedback. Making revisions until the video is exactly as you envision." },
+    { number: 6, title: "Final Export", description: "Rendering in multiple formats for different platforms. Optimizing for web, social media, or broadcast." },
+  ];
   const features = [
     { icon: Film, title: "Video Production", desc: "Professional editing of corporate videos, testimonials, and commercials." },
     { icon: Music, title: "Audio Design", desc: "Sound design, music selection, and mixing for perfect audio." },
@@ -32,28 +41,20 @@ export default function VideoEditing() {
               <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
                 Video is the most engaging content format. We edit, enhance, and perfect your videos to maximize impact and engagement.
               </p>
-              <h2 className="text-3xl font-display font-bold text-foreground mb-6">Our Services</h2>
-              <ul className="space-y-4 text-lg text-muted-foreground">
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Corporate and promotional videos</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Social media video content</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Testimonials and explainer videos</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Animated intros and outros</span>
-                </li>
-              </ul>
             </motion.div>
           </div>
+        </div>
+      </section>
 
+      <ProcessSteps 
+        title="Our Video Editing Process" 
+        steps={processSteps}
+        image="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=2070&auto=format&fit=crop"
+        imageAlt="Video editing process"
+      />
+
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature, i) => (
               <motion.div

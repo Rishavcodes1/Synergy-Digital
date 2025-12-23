@@ -2,8 +2,17 @@ import { PageHeader } from "@/components/PageHeader";
 import { motion } from "framer-motion";
 import { Lightbulb, Compass, Users, Palette, MessageCircle, Zap } from "lucide-react";
 import { Link } from "wouter";
+import { ProcessSteps } from "@/components/ProcessSteps";
 
 export default function Branding() {
+  const processSteps = [
+    { number: 1, title: "Discovery", description: "In-depth interviews and research to understand your business, values, and vision. Analyzing market positioning and competitors." },
+    { number: 2, title: "Strategy", description: "Defining brand positioning, personality, and values. Creating messaging pillars and brand promise." },
+    { number: 3, title: "Design", description: "Developing visual identity including logo, color palette, and typography. Creating consistent design language." },
+    { number: 4, title: "Voice & Messaging", description: "Establishing brand voice, tone, and messaging guidelines. Creating brand stories and taglines." },
+    { number: 5, title: "Application", description: "Applying brand to all touchpoints. Business cards, websites, packaging, and marketing materials." },
+    { number: 6, title: "Guidelines & Launch", description: "Creating comprehensive brand guidelines. Supporting successful brand launch across all channels." },
+  ];
   const features = [
     { icon: Lightbulb, title: "Brand Strategy", desc: "Define your brand positioning, values, and unique market value." },
     { icon: Compass, title: "Brand Identity", desc: "Create consistent visual and verbal identity across touchpoints." },
@@ -32,28 +41,20 @@ export default function Branding() {
               <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
                 Your brand is more than a logo. We develop strategic, comprehensive brands that resonate with your audience and drive business growth.
               </p>
-              <h2 className="text-3xl font-display font-bold text-foreground mb-6">Our Branding Process</h2>
-              <ul className="space-y-4 text-lg text-muted-foreground">
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Discovery and stakeholder interviews</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Market and competitive analysis</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Brand strategy and positioning</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Visual and verbal identity design</span>
-                </li>
-              </ul>
             </motion.div>
           </div>
+        </div>
+      </section>
 
+      <ProcessSteps 
+        title="Our Branding Process" 
+        steps={processSteps}
+        image="https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=2070&auto=format&fit=crop"
+        imageAlt="Branding process"
+      />
+
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature, i) => (
               <motion.div

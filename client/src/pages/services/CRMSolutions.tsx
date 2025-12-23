@@ -2,8 +2,17 @@ import { PageHeader } from "@/components/PageHeader";
 import { motion } from "framer-motion";
 import { Users, BarChart3, Zap, FileText, Bell, Link as LinkIcon } from "lucide-react";
 import { Link } from "wouter";
+import { ProcessSteps } from "@/components/ProcessSteps";
 
 export default function CRMSolutions() {
+  const processSteps = [
+    { number: 1, title: "Business Analysis", description: "We conduct in-depth interviews to understand your sales process, pain points, and unique requirements." },
+    { number: 2, title: "System Design", description: "Custom CRM architecture tailored to your workflow. We design data models, user roles, and automation rules." },
+    { number: 3, title: "Development", description: "Building your CRM with scalable technology. We integrate with your existing tools and create custom features." },
+    { number: 4, title: "Data Migration", description: "Secure transfer of your existing customer data. Quality checks ensure zero data loss and integrity." },
+    { number: 5, title: "Training & Setup", description: "Comprehensive training for your team. We ensure everyone knows how to use the system effectively." },
+    { number: 6, title: "Support & Optimization", description: "Ongoing technical support and performance monitoring. We continuously improve based on your feedback." },
+  ];
   const features = [
     { icon: Users, title: "Lead Management", desc: "Centralized database for managing leads, contacts, and customers." },
     { icon: BarChart3, title: "Sales Analytics", desc: "Real-time insights into your sales pipeline and performance." },
@@ -32,28 +41,20 @@ export default function CRMSolutions() {
               <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
                 Build stronger customer relationships with our custom CRM solutions. Whether you're a startup or enterprise, we design systems that fit your unique business needs.
               </p>
-              <h2 className="text-3xl font-display font-bold text-foreground mb-6">What We Build</h2>
-              <ul className="space-y-4 text-lg text-muted-foreground">
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Custom CRM platforms tailored to your business</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Integration with your existing software stack</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Data migration and system setup</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Training and ongoing support</span>
-                </li>
-              </ul>
             </motion.div>
           </div>
+        </div>
+      </section>
 
+      <ProcessSteps 
+        title="Our CRM Implementation Process" 
+        steps={processSteps}
+        image="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop"
+        imageAlt="CRM implementation process"
+      />
+
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature, i) => (
               <motion.div

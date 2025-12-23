@@ -2,8 +2,17 @@ import { PageHeader } from "@/components/PageHeader";
 import { motion } from "framer-motion";
 import { Share2, TrendingUp, MessageSquare, Calendar, BarChart3, Users } from "lucide-react";
 import { Link } from "wouter";
+import { ProcessSteps } from "@/components/ProcessSteps";
 
 export default function SocialMediaManagement() {
+  const processSteps = [
+    { number: 1, title: "Strategy Development", description: "Analyzing your target audience and competitors. Creating a comprehensive social media strategy aligned with your goals." },
+    { number: 2, title: "Account Setup", description: "Optimizing your social profiles. Creating consistent branding across all platforms." },
+    { number: 3, title: "Content Creation", description: "Developing engaging content calendar and creative assets. Producing photos, videos, and graphics." },
+    { number: 4, title: "Scheduling & Posting", description: "Strategic posting schedule for maximum reach. Using social scheduling tools for consistency." },
+    { number: 5, title: "Engagement & Community", description: "Responding to comments and messages promptly. Building relationships with your audience." },
+    { number: 6, title: "Analytics & Optimization", description: "Tracking performance metrics and engagement. Monthly reports and strategy adjustments based on data." },
+  ];
   const features = [
     { icon: Share2, title: "Content Creation", desc: "Engaging, branded content tailored for each social platform." },
     { icon: TrendingUp, title: "Growth Strategy", desc: "Strategic planning to grow followers and increase engagement." },
@@ -32,28 +41,20 @@ export default function SocialMediaManagement() {
               <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
                 Social media is where your customers are. We help you build authentic connections and grow your community strategically.
               </p>
-              <h2 className="text-3xl font-display font-bold text-foreground mb-6">Our Services Include</h2>
-              <ul className="space-y-4 text-lg text-muted-foreground">
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Multi-platform strategy and account management</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Professional content creation and scheduling</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Community engagement and customer service</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Performance analysis and optimization</span>
-                </li>
-              </ul>
             </motion.div>
           </div>
+        </div>
+      </section>
 
+      <ProcessSteps 
+        title="Our Social Media Process" 
+        steps={processSteps}
+        image="https://images.unsplash.com/photo-1611532736579-6b16e2b50449?q=80&w=2070&auto=format&fit=crop"
+        imageAlt="Social media management process"
+      />
+
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature, i) => (
               <motion.div

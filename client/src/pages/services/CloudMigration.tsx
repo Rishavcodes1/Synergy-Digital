@@ -2,8 +2,17 @@ import { PageHeader } from "@/components/PageHeader";
 import { motion } from "framer-motion";
 import { Cloud, Lock, TrendingUp, Zap, Shield, BarChart } from "lucide-react";
 import { Link } from "wouter";
+import { ProcessSteps } from "@/components/ProcessSteps";
 
 export default function CloudMigration() {
+  const processSteps = [
+    { number: 1, title: "Assessment & Planning", description: "Evaluating your current infrastructure and requirements. Recommending the best cloud platform (AWS, Azure, Google Cloud)." },
+    { number: 2, title: "Architecture Design", description: "Designing scalable, secure cloud infrastructure. Planning migration strategy to minimize disruption." },
+    { number: 3, title: "Environment Setup", description: "Setting up cloud resources and configurations. Establishing security groups and access controls." },
+    { number: 4, title: "Data Migration", description: "Securely transferring your data to the cloud. Validation and testing to ensure data integrity." },
+    { number: 5, title: "Testing & Validation", description: "Comprehensive testing of all applications and systems. Performance verification and security audits." },
+    { number: 6, title: "Go-Live & Support", description: "Seamless cutover to cloud infrastructure. Ongoing monitoring, optimization, and technical support." },
+  ];
   const features = [
     { icon: Cloud, title: "Cloud Assessment", desc: "Evaluate your infrastructure and plan optimal cloud solution." },
     { icon: Lock, title: "Secure Migration", desc: "Zero-downtime migration with data integrity and security." },
@@ -32,28 +41,20 @@ export default function CloudMigration() {
               <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
                 Move to the cloud with confidence. We handle the technical complexity so you can focus on your business.
               </p>
-              <h2 className="text-3xl font-display font-bold text-foreground mb-6">Migration Process</h2>
-              <ul className="space-y-4 text-lg text-muted-foreground">
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Infrastructure audit and cloud solution design</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Secure data migration and testing</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Go-live support and monitoring</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Ongoing maintenance and optimization</span>
-                </li>
-              </ul>
             </motion.div>
           </div>
+        </div>
+      </section>
 
+      <ProcessSteps 
+        title="Our Cloud Migration Process" 
+        steps={processSteps}
+        image="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop"
+        imageAlt="Cloud migration process"
+      />
+
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature, i) => (
               <motion.div

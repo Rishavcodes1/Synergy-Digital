@@ -2,8 +2,17 @@ import { PageHeader } from "@/components/PageHeader";
 import { motion } from "framer-motion";
 import { Search, TrendingUp, FileText, Link as LinkIcon, Zap, BarChart } from "lucide-react";
 import { Link } from "wouter";
+import { ProcessSteps } from "@/components/ProcessSteps";
 
 export default function SEOOptimization() {
+  const processSteps = [
+    { number: 1, title: "Audit & Analysis", description: "Comprehensive SEO audit of your website. Identifying technical issues, content gaps, and ranking opportunities." },
+    { number: 2, title: "Keyword Research", description: "Finding high-value keywords for your business. Understanding search intent and competitor strategies." },
+    { number: 3, title: "On-Page Optimization", description: "Optimizing titles, meta descriptions, and content. Improving site structure and internal linking." },
+    { number: 4, title: "Technical SEO", description: "Fixing crawl issues and improving site speed. Implementing schema markup and mobile optimization." },
+    { number: 5, title: "Content Strategy", description: "Creating SEO-friendly content that ranks and converts. Blog posts, guides, and targeted landing pages." },
+    { number: 6, title: "Link Building & Monitoring", description: "Building quality backlinks from authoritative sites. Monthly reports tracking rankings and improvements." },
+  ];
   const features = [
     { icon: Search, title: "Keyword Research", desc: "In-depth research to identify high-opportunity keywords for your business." },
     { icon: TrendingUp, title: "On-Page Optimization", desc: "Optimize titles, meta tags, content, and technical elements." },
@@ -32,28 +41,20 @@ export default function SEOOptimization() {
               <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
                 Rank higher on Google and get more organic traffic. Our SEO strategies are data-driven and focused on sustainable growth.
               </p>
-              <h2 className="text-3xl font-display font-bold text-foreground mb-6">Our Approach</h2>
-              <ul className="space-y-4 text-lg text-muted-foreground">
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Comprehensive SEO audit and competitor analysis</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Strategic keyword research and targeting</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>On-page and technical optimization</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Ongoing monitoring and continuous improvement</span>
-                </li>
-              </ul>
             </motion.div>
           </div>
+        </div>
+      </section>
 
+      <ProcessSteps 
+        title="Our SEO Process" 
+        steps={processSteps}
+        image="https://images.unsplash.com/photo-1460925895917-adf4e86520c7?q=80&w=2070&auto=format&fit=crop"
+        imageAlt="SEO optimization process"
+      />
+
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature, i) => (
               <motion.div

@@ -2,8 +2,18 @@ import { PageHeader } from "@/components/PageHeader";
 import { motion } from "framer-motion";
 import { Code, Smartphone, Zap, Shield, Globe, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
+import { ProcessSteps } from "@/components/ProcessSteps";
 
 export default function WebDevelopment() {
+  const processSteps = [
+    { number: 1, title: "Discovery & Planning", description: "We analyze your goals, target audience, and technical requirements. Our team creates a comprehensive roadmap for your project success." },
+    { number: 2, title: "Design & Prototyping", description: "Wireframes and interactive prototypes bring your vision to life. We focus on user experience and ensure your approval before development begins." },
+    { number: 3, title: "Development", description: "Clean, scalable code built with modern frameworks. We follow best practices and industry standards for long-term maintainability." },
+    { number: 4, title: "Testing & QA", description: "Rigorous testing across browsers, devices, and scenarios. We ensure zero bugs and optimal performance before launch." },
+    { number: 5, title: "Deployment", description: "Seamless deployment to your chosen hosting platform. We handle all technical setup and ensure zero downtime during launch." },
+    { number: 6, title: "Support & Maintenance", description: "Ongoing monitoring, updates, and technical support. We keep your site secure, fast, and running smoothly." },
+  ];
+
   const features = [
     { icon: Code, title: "Custom Development", desc: "Tailored solutions built with React, Next.js, and modern frameworks." },
     { icon: Smartphone, title: "Responsive Design", desc: "Seamless experience across all devices and screen sizes." },
@@ -28,33 +38,25 @@ export default function WebDevelopment() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="prose prose-invert max-w-none"
             >
               <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
                 We create stunning, high-performing web applications that drive business results. From concept to launch, we handle every aspect of your digital presence.
               </p>
-              <h2 className="text-3xl font-display font-bold text-foreground mb-6">Our Approach</h2>
-              <ul className="space-y-4 text-lg text-muted-foreground">
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Strategic planning and user experience design</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Clean, maintainable code and architecture</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Testing and quality assurance</span>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-primary font-bold mt-1">→</span>
-                  <span>Deployment and monitoring</span>
-                </li>
-              </ul>
             </motion.div>
           </div>
 
+        </div>
+      </section>
+
+      <ProcessSteps 
+        title="Our Development Process" 
+        steps={processSteps}
+        image="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop"
+        imageAlt="Web development process"
+      />
+
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature, i) => (
               <motion.div
