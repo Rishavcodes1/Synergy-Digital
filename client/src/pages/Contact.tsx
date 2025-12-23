@@ -39,16 +39,16 @@ export default function Contact() {
 
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16">
             
             {/* Contact Info */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="space-y-8"
+              className="space-y-6 md:space-y-8"
             >
-              <h2 className="text-3xl font-display font-bold">Contact Information</h2>
+              <h2 className="text-2xl md:text-3xl font-display font-bold">Contact Information</h2>
               <p className="text-muted-foreground text-lg">
                 Have a question or want to discuss a potential partnership? Reach out to us through any of these channels.
               </p>

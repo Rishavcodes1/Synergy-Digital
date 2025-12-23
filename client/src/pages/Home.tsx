@@ -42,7 +42,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="text-5xl md:text-7xl lg:text-8xl font-display font-bold leading-[0.9] tracking-tighter mb-8"
+              className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-bold leading-[0.9] tracking-tighter mb-8"
             >
               Digital solutions <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/50">
@@ -54,7 +54,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-              className="text-xl text-muted-foreground max-w-2xl mb-10 leading-relaxed"
+              className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mb-10 leading-relaxed"
             >
               We are a full-service agency transforming ideas into digital reality. 
               From stunning websites to robust CRM systems, we build what's next.
@@ -85,7 +85,7 @@ export default function Home() {
       {/* SERVICES PREVIEW */}
       <section className="py-24 bg-background relative">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 md:mb-16 gap-4 md:gap-6">
             <div className="max-w-2xl">
               <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">
                 Everything you need to <br /><span className="text-primary">scale your business</span>

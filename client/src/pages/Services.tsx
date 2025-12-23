@@ -27,9 +27,9 @@ export default function Services() {
         description="A comprehensive suite of digital services designed to elevate your brand and streamline your operations."
       />
 
-      <section className="py-20 bg-background">
+      <section className="py-12 md:py-20 bg-background">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
             {allServices.map((service, i) => (
               <ServiceCard 
                 key={i} 

@@ -33,13 +33,13 @@ export default function Portfolio() {
         <div className="container mx-auto px-4">
           
           {/* Filter Tabs */}
-          <div className="flex flex-wrap justify-center gap-4 mb-16">
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-4 mb-12 md:mb-16">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
                 className={cn(
-                  "px-6 py-2 rounded-full text-sm font-medium transition-all duration-300",
+                  "px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 whitespace-nowrap",
                   filter === cat 
                     ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25" 
                     : "bg-card border border-border/50 text-muted-foreground hover:text-foreground hover:border-border"

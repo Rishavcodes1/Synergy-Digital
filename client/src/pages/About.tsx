@@ -20,14 +20,14 @@ export default function About() {
 
       <section className="py-20 bg-card/30">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold mb-4 md:mb-6">
                 Our Mission
               </h2>
               <div className="space-y-4 text-lg text-muted-foreground leading-relaxed">
@@ -56,7 +56,7 @@ export default function About() {
               transition={{ duration: 0.6 }}
               className="relative"
             >
-              <div className="aspect-square rounded-2xl overflow-hidden relative z-10">
+              <div className="aspect-square rounded-xl md:rounded-2xl overflow-hidden relative z-10">
                 {/* Unsplash image: Office team meeting */}
                 <img 
                   src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" 
@@ -64,7 +64,7 @@ export default function About() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="absolute -bottom-8 -left-8 w-2/3 h-2/3 bg-primary/10 -z-0 rounded-2xl border border-primary/20" />
+              <div className="hidden md:block absolute -bottom-8 -left-8 w-2/3 h-2/3 bg-primary/10 -z-0 rounded-2xl border border-primary/20" />
             </motion.div>
           </div>
         </div>

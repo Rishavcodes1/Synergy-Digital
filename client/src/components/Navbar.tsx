@@ -35,11 +35,11 @@ export function Navbar() {
       )}
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group cursor-pointer">
-          <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
-            <Rocket className="w-6 h-6 text-primary" />
+        <Link href="/" className="flex items-center gap-2 group cursor-pointer min-w-0">
+          <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors flex-shrink-0">
+            <Rocket className="w-5 h-5 md:w-6 md:h-6 text-primary" />
           </div>
-          <span className="font-display font-bold text-2xl tracking-tight">
+          <span className="font-display font-bold text-lg md:text-2xl tracking-tight truncate">
             NEXUS<span className="text-primary">AGENCY</span>
           </span>
         </Link>

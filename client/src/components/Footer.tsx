@@ -3,9 +3,9 @@ import { Rocket, Twitter, Linkedin, Instagram, Github } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-card border-t border-border/50 pt-16 pb-8">
+    <footer className="bg-card border-t border-border/50 pt-8 md:pt-16 pb-8">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-8 md:mb-12">
           <div className="col-span-1 md:col-span-1">
             <Link href="/" className="flex items-center gap-2 group cursor-pointer mb-6">
               <div className="p-2 rounded-lg bg-primary/10 transition-colors">
@@ -59,11 +59,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-border/50 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-muted-foreground text-sm">
+        <div className="border-t border-border/50 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+          <p className="text-muted-foreground text-xs md:text-sm">
             © {new Date().getFullYear()} Nexus Agency. All rights reserved.
           </p>
-          <div className="flex gap-6 text-sm text-muted-foreground">
+          <div className="flex gap-4 md:gap-6 text-xs md:text-sm text-muted-foreground flex-wrap justify-center">
             <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-primary transition-colors">Terms of Service</a>
           </div>
